@@ -18,18 +18,21 @@
       content="$ROCKET — a pure fair-launch meme token on Ethereum (Uniswap v2). Anti-bot shield at launch, then a clean 0%-tax ERC-20. 100% liquidity in pool, LP locked, ownership renounced."
     />
 
-    <!-- Open Graph (social share preview). NOTE: for Twitter/Facebook set these
-         to ABSOLUTE URLs (https://<your-domain>/og-image.png) once the domain is
-         live — see migration.md. Relative paths already work for Discord/Telegram. -->
+    <!-- Open Graph (social share preview). og:image must stay ABSOLUTE; bump ?v=N
+         whenever the card changes so chat apps refetch it. The PNG is generated from
+         public/og.svg and validated by scripts/og-image.mjs (pre/postbuild). -->
     <meta property="og:type" content="website" />
     <meta property="og:title" content="$ROCKET — Infinite space, zero nonsense" />
     <meta
       property="og:description"
       content="A pure fair-launch meme token on Ethereum (Uniswap v2). Anti-bot shield at launch, then 0% tax. LP locked, ownership renounced."
     />
-    <meta property="og:image" content="/og-image.png" />
+    <meta property="og:image" content="https://rocket.reisen/og-image.png?v=2" />
+    <meta property="og:image:secure_url" content="https://rocket.reisen/og-image.png?v=2" />
+    <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="$ROCKET — Infinite space, zero nonsense" />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -38,7 +41,8 @@
       name="twitter:description"
       content="A pure fair-launch meme token on Ethereum (Uniswap v2). Anti-bot shield at launch, then 0% tax."
     />
-    <meta name="twitter:image" content="/og-image.png" />
+    <meta name="twitter:image" content="https://rocket.reisen/og-image.png?v=2" />
+    <meta name="twitter:image:alt" content="$ROCKET — Infinite space, zero nonsense" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
