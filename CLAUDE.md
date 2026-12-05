@@ -63,6 +63,19 @@ A single-page marketing site for the **$ROCKET** meme token on Ethereum.
 - `window.__ui` is **DEV-only**. For headless verification, run `npm run dev` (not `preview`)
   so you can drive `window.__ui.clickFeature(...)`.
 
+### Social share card (og:image)
+
+- The card is **generated, not hand-made**: `public/og.svg` is the source; `npm run build`
+  runs `prebuild` → `node scripts/og-image.mjs generate`, which renders it into
+  `public/og-image.png` (1200×630, palette PNG, ~56 KB).
+- `postbuild` → `node scripts/og-image.mjs check` **fails the build** if any `dist/**/*.html`
+  has a relative or missing `og:image`, a `twitter:image` that differs, wrong
+  width/height/type tags, a card that is not 1200×630 or ≥ 100 KB, or a card shared by two pages.
+- WhatsApp and friends only show the large preview for light images — keep it under 100 KB.
+- `og:image` in `index.html` is absolute (`https://rocket.reisen/og-image.png?v=N`). **Bump
+  `?v=N`** whenever the card changes so chat apps refetch it.
+- Deploy is unchanged: build on the laptop, copy `dist/` to `/rocket.reisen/dist` on the server.
+
 ## Verifying changes
 
 1. `npm run build` — must succeed (type-check + bundle). Warnings from `node_modules` are not
